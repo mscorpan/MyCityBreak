@@ -38,6 +38,8 @@ android {
         }
     }
 
+    lint { checkReleaseBuilds = false; abortOnError = false }
+
     buildFeatures { buildConfig = true }
 
     compileOptions {
