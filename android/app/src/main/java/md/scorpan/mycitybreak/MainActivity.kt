@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                if (request.isForMainFrame) showOffline()
+                if (request.isForMainFrame && request.url.scheme == "https") showOffline()
             }
         }
 
@@ -71,8 +71,12 @@ class MainActivity : AppCompatActivity() {
             }
             override fun onJsPrompt(view: WebView, url: String?, message: String?, defaultValue: String?, result: JsPromptResult): Boolean {
                 val input = EditText(this@MainActivity).apply {
-                    setText(defaultValue ?: "")
-                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    val isPin = Regex("""\bPIN\b""", RegexOption.IGNORE_CASE).containsMatchIn(message.orEmpty())
+                    val variation = if (isPin) InputType.TYPE_TEXT_VARIATION_PASSWORD
+                        else InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    inputType = InputType.TYPE_CLASS_TEXT or variation
+                    setText(defaultValue.orEmpty())
+                    setSelection(text.length)
                 }
                 AlertDialog.Builder(this@MainActivity).setMessage(message).setView(input)
                     .setPositiveButton("OK") { _, _ -> result.confirm(input.text.toString()) }
@@ -91,8 +95,9 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        if (savedInstanceState == null) web.loadUrl(BuildConfig.APP_URL)
-        else web.restoreState(savedInstanceState)
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+            web.loadUrl(BuildConfig.APP_URL)
+        }
 
         updater.check(silent = true)
     }
