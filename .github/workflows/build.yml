@@ -1,4 +1,4 @@
-name: Build MyCityBreak
+name: Build My Travel Planner
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
 
       - name: Collect APK
         if: ${{ env.HAS_KEY == 'true' }}
-        run: cp android/app/build/outputs/apk/release/app-release.apk MyCityBreak.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk MyTravelPlanner.apk
 
       - name: Publish release (used by in-app auto-update)
         if: ${{ env.HAS_KEY == 'true' }}
@@ -56,5 +56,5 @@ jobs:
           tag_name: v${{ env.CODE }}
           name: "1.0.${{ env.CODE }}"
           body: ${{ github.event.head_commit.message }}
-          files: MyCityBreak.apk
+          files: MyTravelPlanner.apk
           make_latest: true

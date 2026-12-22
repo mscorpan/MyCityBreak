@@ -106,7 +106,7 @@ class MainActivity : AppCompatActivity() {
         val html = """
             <html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head>
             <body style="font-family:sans-serif;background:#f6f4ef;color:#1d2433;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center">
-            <div><h2 style="margin:0 0 8px">Fără conexiune</h2><p style="color:#6b7280">MyCityBreak are nevoie de internet pentru căutări.</p>
+            <div><h2 style="margin:0 0 8px">Fără conexiune</h2><p style="color:#6b7280">My Travel Planner are nevoie de internet pentru căutări.</p>
             <button onclick="location.href='${BuildConfig.APP_URL}'" style="background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px">Încearcă din nou</button></div>
             </body></html>""".trimIndent()
         web.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)

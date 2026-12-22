@@ -52,7 +52,7 @@ class Updater(private val act: MainActivity) {
     private fun offer(name: String, notes: String, url: String) {
         AlertDialog.Builder(act)
             .setTitle("Actualizare disponibilă")
-            .setMessage("MyCityBreak $name\n\n$notes".trim())
+            .setMessage("My Travel Planner $name\n\n$notes".trim())
             .setPositiveButton("Actualizează") { _, _ -> download(url) }
             .setNegativeButton("Mai târziu", null)
             .show()
@@ -86,7 +86,7 @@ class Updater(private val act: MainActivity) {
 
     private fun install(f: File) {
         if (!act.packageManager.canRequestPackageInstalls()) {
-            toast("Permite aplicației MyCityBreak să instaleze aplicații, apoi apasă din nou „Actualizează”")
+            toast("Permite aplicației My Travel Planner să instaleze aplicații, apoi apasă din nou „Actualizează”")
             act.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.packageName)))
             return
         }
