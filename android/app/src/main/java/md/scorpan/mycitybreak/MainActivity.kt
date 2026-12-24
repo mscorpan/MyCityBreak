@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
             setSupportMultipleWindows(false)
             userAgentString = "$userAgentString MyCityBreakApp/${BuildConfig.VERSION_NAME}"
         }
-        web.setBackgroundColor(0xFFF6F4EF.toInt())
+        web.setBackgroundColor(0xFF0F0F11.toInt())
 
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
